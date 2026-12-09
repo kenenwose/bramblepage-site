@@ -1,0 +1,30 @@
+backend:
+  name: git-gateway
+  branch: main
+site_url: https://bramblepage0.netlify.app
+display_url: https://bramblepage0.netlify.app
+media_folder: "media"
+public_folder: "/media"
+collections:
+  - name: "guides"
+    label: "Guides"
+    files:
+      - name: "catalog"
+        label: "Catalog"
+        file: "guides.json"
+        fields:
+          - label: "Guides (drag entries to reorder)"
+            name: guides
+            widget: list
+            fields:
+              - { label: Category, name: category, widget: string }
+              - { label: Status, name: status, widget: select, options: ["live", "soon"] }
+              - { label: "Product page link (e.g. guide.html)", name: slug, widget: string, required: false }
+              - { label: Title, name: title, widget: string, required: false }
+              - { label: Subtitle, name: subtitle, widget: string, required: false }
+              - { label: Blurb, name: blurb, widget: text, required: false }
+              - { label: "Meta line (pages · format · price)", name: meta, widget: string, required: false }
+              - { label: "Price USD", name: price_usd, widget: string, required: false }
+              - { label: "Price NGN", name: price_ngn, widget: string, required: false }
+              - { label: Cover image, name: cover, widget: image, required: false }
+              - { label: "Buy URL (Gumroad primary)", name: buy_url, widget: string, required: false }
