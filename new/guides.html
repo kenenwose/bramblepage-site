@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guides — Bramble Page</title>
+<meta name="description" content="Every Bramble Page digital guide in one place — instant PDF downloads, fairly priced, honestly written.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23102E28'/%3E%3Ctext x='32' y='43' fill='%23C9B58A' font-family='Georgia,serif' font-size='36' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">Bramble Page</a>
+    <nav class="main">
+      <a href="index.html">Home</a>
+      <a href="guides.html" aria-current="page">Collection</a>
+      <a href="about.html">About</a>
+      <a href="about.html#contact">Contact</a>
+    </nav>
+    <a class="btn header-cta" href="guides.html">Browse the collection</a>
+  </div>
+</header>
+
+<section class="page-hero">
+  <svg class="sprig" viewBox="0 0 140 260" aria-hidden="true">
+  <path d="M70 255 C66 190 62 120 70 15" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <g fill="currentColor" opacity=".55">
+    <path d="M67 210 C48 202 36 184 38 164 C56 170 66 190 67 210 Z"/>
+    <path d="M71 180 C90 172 102 154 100 134 C82 140 72 160 71 180 Z"/>
+    <path d="M66 150 C47 142 35 124 37 104 C55 110 65 130 66 150 Z"/>
+    <path d="M70 120 C89 112 101 94 99 74 C81 80 71 100 70 120 Z"/>
+    <path d="M67 90 C48 82 36 64 38 44 C56 50 66 70 67 90 Z"/>
+    <path d="M71 60 C90 52 100 36 98 18 C81 24 72 42 71 60 Z"/>
+  </g>
+</svg>
+  <div class="wrap">
+    <p class="eyebrow">The collection</p>
+    <h1>Guides, <em>one subject at a time.</em></h1>
+    <p class="lede">Every Bramble Page title — guides, workbooks and
+    resources — lives here. Read the full details, then buy securely
+    through our storefronts.</p>
+  </div>
+</section>
+
+<section class="pad">
+  <div class="wrap" style="display:grid;gap:34px">
+    <div id="guides-slot">
+    <article class="feature">
+      <div class="cover"><a href="guide.html"><img src="cover.jpg" alt="Vaginal Odour & Vulvar Health — book cover"></a></div>
+      <div class="body">
+        <span class="chip">Health</span>
+        <h3>Vaginal Odour & Vulvar Health</h3>
+        <p class="sub">A Practical Guide</p>
+        <p class="blurb">A plain-language guide to what's normal, what isn't and when to seek help — with a labelled anatomy diagram, tables, flowcharts and printable checklists.</p>
+        <p class="meta">Guide · 25 pages · PDF · $9.99 / ₦7,500 · Instant download</p>
+        <a class="btn forest" href="guide.html">Read more &amp; get the guide</a>
+      </div>
+    </article></div>
+    
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="f-top">
+      <div class="f-brand">Bramble Page<span>Practical wisdom, beautifully made.</span></div>
+      <nav class="f-nav">
+        <a href="index.html">Home</a>
+        <a href="guides.html">Collection</a>
+        <a href="about.html">About</a>
+        <a href="about.html#contact">Contact</a>
+      </nav>
+      <div class="f-social">Support: <a href="mailto:kene.nwose2@gmail.com">kene.nwose2@gmail.com</a><br>Purchases and order support are handled securely through our Gumroad and Nestuge storefronts.</div>
+    </div>
+    <div class="f-bottom">
+      <nav class="f-legal">
+        <a href="terms.html">Terms</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="refunds.html">Refunds</a>
+      </nav>
+      <p>© 2026 Bramble Page. Digital guides are educational resources and do not replace individual professional advice.</p>
+      <p>Made for readers, not algorithms.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(async () => {
+  try {
+    const res = await fetch('guides.json', { cache: 'no-store' });
+    if (!res.ok) return;
+    const data = await res.json();
+    const guides = Array.isArray(data) ? data : data.guides;
+    if (!Array.isArray(guides) || !guides.length) return;
+    const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) =>
+      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const inner = (g) => `
+      <div class="cover">${g.slug ? `<a href="${esc(g.slug)}">` : ''}<img src="${esc(g.cover || 'cover.jpg')}" alt="${esc(g.title || g.category)} — cover">${g.slug ? '</a>' : ''}</div>
+      <div class="body">
+        <span class="chip">${esc(g.category)}</span>
+        ${g.title ? `<h3>${esc(g.title)}</h3>` : ''}
+        ${g.subtitle ? `<p class="sub">${esc(g.subtitle)}</p>` : ''}
+        ${g.blurb ? `<p class="blurb">${esc(g.blurb)}</p>` : ''}
+        ${g.meta ? `<p class="meta">${esc(g.meta)}</p>` : ''}
+        ${g.slug ? `<a class="btn forest" href="${esc(g.slug)}">Read more &amp; get the guide</a>`
+          : g.buy_url ? `<a class="btn forest" href="${esc(g.buy_url)}">Buy now${g.price_usd ? ' — ' + esc(g.price_usd) : ''}</a>` : ''}
+      </div>`;
+    const card = (g) => `<article class="feature">${inner(g)}</article>`;
+    const cat = (g) => g.status === 'live'
+      ? `<a class="cat" href="${esc(g.slug || 'guides.html')}"><span class="cat-name">${esc(g.category)}</span><span class="badge live">Available now</span></a>`
+      : `<div class="cat"><span class="cat-name">${esc(g.category)}</span><span class="badge">Coming soon</span></div>`;
+    const live = guides.filter((g) => g.status === 'live');
+    const soon = guides.filter((g) => g.status === 'soon');
+    const fs = document.getElementById('featured-slot');
+    if (fs && live[0]) fs.innerHTML = inner(live[0]);
+    const cs = document.getElementById('cats-slot');
+    if (cs) cs.innerHTML = guides.map(cat).join('');
+    const gs = document.getElementById('guides-slot');
+    if (gs) gs.innerHTML = live.map(card).join('');
+    const ps = document.getElementById('pipeline-slot');
+    if (ps && soon.length) ps.innerHTML = '<strong>In the pipeline:</strong> ' + soon.map((s) => esc(s.category)).join(' · ') + ' — new titles are written and listed here first.';
+  } catch (e) { /* keep the static fallback */ }
+})();
+</script>
+
+</body>
+</html>
